@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TAITEQ Idea Execution System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #050816;
+      --card-bg: #0f172a;
+      --accent: #22c55e;
+      --accent-soft: rgba(34,197,94,0.15);
+      --accent-2: #38bdf8;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --danger: #fb7185;
+      --warning: #facc15;
+      --shadow-soft: 0 18px 35px rgba(0,0,0,0.45);
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text-main);
+      padding: 2rem 1.2rem 3rem;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: conic-gradient(from 210deg, #22c55e, #38bdf8, #a855f7, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 1.2rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 430px;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.8rem;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.85);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr);
+      gap: 2rem;
+    }
+
+    @media (min-width: 960px) {
+      main {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      }
+    }
+
+    section {
+      background: rgba(15,23,42,0.94);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 1.6rem 1.5rem 1.7rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    section + section {
+      margin-top: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2 span.emoji {
+      font-size: 1.2rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    ol, ul {
+      margin-left: 1.1rem;
+      margin-top: 0.4rem;
+    }
+
+    li {
+      margin-bottom: 0.3rem;
+      font-size: 0.9rem;
+    }
+
+    .step {
+      margin-bottom: 0.75rem;
+    }
+
+    .step-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .badge.good {
+      border-color: rgba(34,197,94,0.6);
+      background: var(--accent-soft);
+      color: #bbf7d0;
+    }
+
+    .badge.warn {
+      border-color: rgba(250,204,21,0.7);
+      background: rgba(250,204,21,0.12);
+      color: #fef9c3;
+    }
+
+    .badge.bad {
+      border-color: rgba(248,113,113,0.8);
+      background: rgba(248,113,113,0.12);
+      color: #fecaca;
+    }
+
+    .idea-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+      margin-top: 0.8rem;
+    }
+
+    @media (min-width: 720px) {
+      .idea-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .idea-card {
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.9rem 0.9rem 0.95rem;
+      background: radial-gradient(circle at top left, #020617 0, #020617 52%, #020617 100%);
+    }
+
+    .idea-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .idea-result {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    .idea-result strong {
+      color: var(--accent);
+    }
+
+    .highlight {
+      border-color: rgba(56,189,248,0.8);
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(34,197,94,0.2), transparent 55%),
+        #020617;
+    }
+
+    .callout {
+      margin-top: 0.7rem;
+      background: rgba(15,23,42,0.9);
+      border-radius: 12px;
+      border: 1px dashed rgba(148,163,184,0.6);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.87rem;
+    }
+
+    .callout strong {
+      color: var(--accent-2);
+    }
+
+    /* Kanban / project tracker */
+
+    .board-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .board-header small {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+    }
+
+    @media (min-width: 880px) {
+      .board {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .column {
+      background: #020617;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      padding: 0.65rem 0.55rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 140px;
+    }
+
+    .column-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.2rem;
+    }
+
+    .column-title span {
+      font-size: 0.85rem;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      margin-right: 0.3rem;
+      display: inline-block;
+    }
+
+    .pill-dot.blue { background: #38bdf8; }
+    .pill-dot.purple { background: #a855f7; }
+    .pill-dot.green { background: #22c55e; }
+    .pill-dot.gold { background: #eab308; }
+
+    .card {
+      background: linear-gradient(135deg, #020617, #020617);
+      border-radius: 10px;
+      padding: 0.55rem 0.55rem 0.6rem;
+      border: 1px solid #111827;
+      font-size: 0.83rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .card-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-top: 0.1rem;
+    }
+
+    .card-tag {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--text-muted);
+    }
+
+    .card-tag.main {
+      border-color: rgba(34,197,94,0.7);
+      color: #bbf7d0;
+    }
+
+    .card-notes {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    footer {
+      max-width: 1200px;
+      margin: 1.8rem auto 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      color: var(--accent-2);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <div class="logo">T</div>
+        <div>
+          <h1>TAITEQ Idea Execution System</h1>
+          <p class="tagline">
+            A lightweight operating system for your ideas so you can choose, validate,
+            and ship products without getting overwhelmed.
+          </p>
+        </div>
+      </div>
+      <div>
+        <div class="pill">
+          ⭐ <strong>StudentOS first</strong>
+          <span style="color:var(--text-muted);">then extend to BizBox &amp; more</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- LEFT: Framework -->
+      <div>
+        <section>
+          <h2><span class="emoji">🧠</span> Step 1 — 5-Step Product Validation Framework (TAITEQ v1)</h2>
+          <p class="muted">
+            Every single idea must pass these tests before it becomes a
+            <strong>TAITEQ Priority Idea</strong>.
+          </p>
+
+          <div class="step">
+            <div class="step-title">1. Market Gap Test — <em>Is there a real, urgent pain?</em></div>
+            <ul>
+              <li>Is the problem painful for someone right now?</li>
+              <li>Are people actively searching or complaining about this?</li>
+              <li>Are existing tools outdated, clumsy, or missing?</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <div class="step-title">2. Uniqueness Test — <em>Can I stand out?</em></div>
+            <ul>
+              <li>Is anyone else clearly solving this?</li>
+              <li>Can my version be 10× better, clearer, or more focused?</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <div class="step-title">3. No-Risk Test — <em>Does this conflict with my job?</em></div>
+            <ul>
+              <li>Does it touch warehouses or my employer’s core products?</li>
+              <li>Am I using confidential or internal data?</li>
+              <li>Could this reasonably be seen as “competing” with my current role?</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <div class="step-title">4. Fast MVP Test — <em>Can I ship v1 in 2–4 weeks?</em></div>
+            <ul>
+              <li>Can I build the first version with RAG + LangChain + a simple UI?</li>
+              <li>Can I skip heavy integrations and still deliver value?</li>
+            </ul>
+          </div>
+
+          <div class="step">
+            <div class="step-title">5. Revenue Speed Test — <em>Will someone pay now?</em></div>
+            <ul>
+              <li>Could one real person or company pay for this even if it’s rough?</li>
+              <li>Can I price early access between £5–£500?</li>
+              <li>Do people already pay for this type of solution?</li>
+            </ul>
+          </div>
+
+          <div class="callout">
+            ✅ If an idea passes all five tests, it becomes a
+            <strong>TAITEQ Priority Idea</strong>. Everything else goes into the
+            background or the “someday” list.
+          </div>
+        </section>
+
+        <section>
+          <h2><span class="emoji">🧪</span> Step 2 — Run current ideas through the framework</h2>
+          <p class="muted">Snapshot of your current portfolio of ideas.</p>
+
+          <div class="idea-grid">
+            <div class="idea-card">
+              <div class="idea-title">1️⃣ Warehouse Troubleshooting AI</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Market gap</span>
+                <span class="badge good">✔ Unique</span>
+                <span class="badge good">✔ High value</span>
+                <span class="badge bad">❌ Risk (overlaps with employer)</span>
+                <span class="badge good">✔ Fast MVP</span>
+                <span class="badge warn">❌ Revenue slower (B2B)</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> Great long-term niche. Not the first product while you’re in your current role.
+              </p>
+            </div>
+
+            <div class="idea-card">
+              <div class="idea-title">2️⃣ Generic RAG Chatbot for Businesses</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Market gap</span>
+                <span class="badge warn">✖ Not unique</span>
+                <span class="badge good">✔ Safe</span>
+                <span class="badge good">✔ 7-day MVP</span>
+                <span class="badge good">✔ Fast revenue</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> Fastest way to earn cash, but not a “blue-ocean” idea.
+              </p>
+            </div>
+
+            <div class="idea-card">
+              <div class="idea-title">3️⃣ BizBox — AI Agents for Business Growth</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Market gap</span>
+                <span class="badge warn">✖ Partially unique</span>
+                <span class="badge good">✔ Safe</span>
+                <span class="badge good">✔ MVP possible</span>
+                <span class="badge good">✔ Medium–fast revenue</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> Strong platform play; needs clear positioning and one hero use-case at launch.
+              </p>
+            </div>
+
+            <div class="idea-card">
+              <div class="idea-title">4️⃣ Personal Finance AI (Budget + Debt + Savings)</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Huge market gap</span>
+                <span class="badge warn">✖ Many competitors</span>
+                <span class="badge good">✔ Safe</span>
+                <span class="badge good">✔ MVP feasible</span>
+                <span class="badge warn">✔ / ❌ Medium revenue speed</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> Great consumer product, but not your most differentiated idea.
+              </p>
+            </div>
+
+            <div class="idea-card">
+              <div class="idea-title">5️⃣ Care Home AI Plugins</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Market gap</span>
+                <span class="badge good">✔ Unique</span>
+                <span class="badge good">✔ Safe</span>
+                <span class="badge warn">✖ Complex MVP</span>
+                <span class="badge warn">✖ Slow B2B sales</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> High-value vertical later; not the quickest launch.
+              </p>
+            </div>
+
+            <div class="idea-card highlight">
+              <div class="idea-title">6️⃣ Academic Intelligence Suite (Pillar 1 of StudentOS)</div>
+              <div class="badge-row">
+                <span class="badge good">✔ Major market gap</span>
+                <span class="badge good">✔ Unique 3-pillar angle</span>
+                <span class="badge good">✔ Zero contract risk</span>
+                <span class="badge good">✔ 2–3 week MVP</span>
+                <span class="badge good">✔ Very fast revenue</span>
+              </div>
+              <p class="idea-result">
+                <strong>Result:</strong> <span>⭐ Urgent-opportunity idea.</span> This becomes the flagship
+                TAITEQ/StudentOS product and the first thing to build.
+              </p>
+            </div>
+          </div>
+
+          <div class="callout">
+            🥇 <strong>Winning starting idea:</strong> Academic Intelligence Suite
+            (ethical AI writing, note-taking, research summarising, critical-thinking and revision tools).
+          </div>
+        </section>
+
+        <section>
+          <h2><span class="emoji">🚀</span> Step 3 — What to build first</h2>
+          <p class="muted">
+            Focus all build energy on <strong>Academic Intelligence Suite — Pillar 1 of StudentOS</strong>.
+          </p>
+          <ul>
+            <li>Biggest gap in the market.</li>
+            <li>Completely safe with your current contract.</li>
+            <li>Fastest to ship with RAG + LangChain + simple web UI.</li>
+            <li>Easy to expand later into Career &amp; Personal pillars.</li>
+            <li>Perfect flagship product for TAITEQ’s consumer side.</li>
+          </ul>
+          <div class="callout">
+            🔑 Rule: <strong>Ship v1 first, then expand.</strong> No new ideas move onto the
+            board until StudentOS Academic Suite has a working MVP in the “Completed / Sales”
+            column.
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: Project tracker -->
+      <section>
+        <div class="board-header">
+          <h2><span class="emoji">📋</span> TAITEQ Project Tracker</h2>
+          <small>Simple kanban for your current products.</small>
+        </div>
+
+        <div class="board">
+          <!-- Column 1 -->
+          <div class="column">
+            <div class="column-title">
+              <span><span class="pill-dot blue"></span>In pipeline</span>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Care Home AI Plugins</div>
+              <div class="card-tag-row">
+                <span class="card-tag">Vertical niche</span>
+                <span class="card-tag">Later</span>
+              </div>
+              <div class="card-notes">
+                Explore workflows, regulations, and data sources. No build yet.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Warehouse Troubleshooting AI</div>
+              <div class="card-tag-row">
+                <span class="card-tag">High-value</span>
+                <span class="card-tag">Post-employment</span>
+              </div>
+              <div class="card-notes">
+                Design architecture + synthetic logs; wait for contract-safe timing.
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="column">
+            <div class="column-title">
+              <span><span class="pill-dot.purple pill-dot"></span>Next up</span>
+            </div>
+
+            <div class="card">
+              <div class="card-title">BizBox — AI Agents for Business</div>
+              <div class="card-tag-row">
+                <span class="card-tag">Platform</span>
+                <span class="card-tag">B2B</span>
+              </div>
+              <div class="card-notes">
+                Start after StudentOS MVP: reuse RAG + agents pattern for businesses.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">TAITEQ Money (Budget &amp; Debt)</div>
+              <div class="card-tag-row">
+                <span class="card-tag">Consumer</span>
+                <span class="card-tag">Data analysis</span>
+              </div>
+              <div class="card-notes">
+                Prototype CSV-based budgeting assistant; attach later to BizBox/StudentOS.
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="column">
+            <div class="column-title">
+              <span><span class="pill-dot green"></span>In execution / started</span>
+            </div>
+
+            <div class="card">
+              <div class="card-title">StudentOS — Academic Intelligence Suite</div>
+              <div class="card-tag-row">
+                <span class="card-tag main">FLAGSHIP</span>
+                <span class="card-tag">RAG + Agents</span>
+              </div>
+              <div class="card-notes">
+                Focus: ethical AI writing, research summariser, note-taking and revision tools.
+                Aim: 2–3 week MVP.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">RAG / AI Engineering Learning Path</div>
+              <div class="card-tag-row">
+                <span class="card-tag">Skills</span>
+                <span class="card-tag">Daily practice</span>
+              </div>
+              <div class="card-notes">
+                ZTM / DeepLearning.ai / docs + build features directly into StudentOS.
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 4 -->
+          <div class="column">
+            <div class="column-title">
+              <span><span class="pill-dot gold"></span>Completed / in production / sales</span>
+            </div>
+
+            <div class="card">
+              <div class="card-title">Slot waiting…</div>
+              <div class="card-tag-row">
+                <span class="card-tag">Goal</span>
+              </div>
+              <div class="card-notes">
+                The first thing that belongs here is the StudentOS Academic MVP with real users.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:0.8rem;">
+          ✏️ <strong>How to use this board:</strong> edit this HTML file and move cards
+          between columns as ideas progress. Keep the board small and focused: if
+          everything is a priority, nothing is.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Built for <span>TAITEQ</span> — your AI studio for StudentOS, BizBox and beyond.
+    </footer>
+  </div>
+</body>
+</html>
